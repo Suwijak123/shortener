@@ -53,3 +53,16 @@ def follow(code: str, service: LinkService = Depends(get_service)):
     except LinkNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc))
     return RedirectResponse(url, status_code=307)
+
+@router.get("/healthz")
+def healthz(service: LinkService = Depends(get_service)):
+    """เช็คว่าแอปทำงานและเปิดฐานข้อมูลได้ ถ้าฐานข้อมูลเสียจะตอบ 503"""
+    try:
+        service.check_storage()
+    except Exception as exc:
+        log.error("ตรวจฐานข้อมูลไม่ผ่าน", extra={"error": str(exc)})
+        return JSONResponse(
+            status_code=503,
+            content={"status": "error", "database": "ใช้งานไม่ได้"},
+        )
+    return {"status": "ok", "database": "ok"}
