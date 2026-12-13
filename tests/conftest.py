@@ -42,4 +42,3 @@ def client(tmp_path, monkeypatch):
     app = create_app()
     with TestClient(app) as c:
         yield c
-    pytest.skip("TODO: fixture client ยังไม่เสร็จ")
