@@ -1,0 +1,15 @@
+# เครื่องมือของนักพัฒนา (ทดสอบ + ตรวจโค้ด) ใช้บนเครื่องและใน CI เท่านั้น ไม่ต้องติดตั้งตอน deploy
+# pin ทุกแพ็กเกจ (รวมที่ติดมาด้วย) ตาม labs/VERSIONS.md
+-r requirements.txt
+pytest==9.1.1
+pytest-cov==7.1.0
+coverage==7.16.2
+ruff==0.16.9
+# httpx2: TestClient ของ FastAPI ใช้ยิง request (Starlette 1.x แนะนำ httpx2 แทน httpx ตัวเดิม)
+httpx2==2.13.1
+httpcore2==2.13.1
+truststore==0.10.4
+iniconfig==2.3.0
+packaging==26.3
+pluggy==1.6.0
+Pygments==2.21.0

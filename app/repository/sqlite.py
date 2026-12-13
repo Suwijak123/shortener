@@ -32,18 +32,14 @@ class SQLiteLinkRepository(LinkRepository):
 
     def get(self, code: str) -> Link | None:
         with self._connect() as conn:
-            row = conn.execute(
-                "SELECT * FROM links WHERE code = ?", (code,)
-            ).fetchone()
+            row = conn.execute("SELECT * FROM links WHERE code = ?", (code,)).fetchone()
         if row is None:
             return None
         return Link(row["code"], row["url"], row["clicks"], row["created_at"])
 
     def increment_clicks(self, code: str) -> None:
         with self._connect() as conn:
-            conn.execute(
-                "UPDATE links SET clicks = clicks + 1 WHERE code = ?", (code,)
-            )
+            conn.execute("UPDATE links SET clicks = clicks + 1 WHERE code = ?", (code,))
 
     def ping(self) -> None:
         with self._connect() as conn:

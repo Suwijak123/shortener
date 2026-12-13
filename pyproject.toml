@@ -1,0 +1,17 @@
+# ค่าตั้งค่าของเครื่องมือ: ruff (ตรวจรูปแบบโค้ด) และ pytest (รันการทดสอบ)
+# ทุกคนในทีมและ CI ใช้ค่าชุดเดียวกันจากไฟล์นี้ ไม่ต้องจำ option ยาวๆ เอง
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W = รูปแบบตาม PEP 8, F = บั๊กที่เห็นได้จากโค้ด (เช่น import แล้วไม่ใช้), I = ลำดับ import
+select = ["E", "W", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# ให้ import app ได้จากโฟลเดอร์โปรเจกต์ (ไม่ต้องติดตั้งแอปเป็นแพ็กเกจ)
+pythonpath = ["."]
+# วัด coverage ของโฟลเดอร์ app ทุกครั้งที่รัน และให้ "ล้ม" ถ้าต่ำกว่า 80%
+addopts = "--cov=app --cov-report=term-missing --cov-fail-under=80"
