@@ -36,9 +36,10 @@ def service(repo):
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     """TestClient ยิง HTTP เข้าแอปได้โดยไม่ต้องเปิดพอร์ตจริง"""
-    # TODO 1: ใช้ monkeypatch.setenv ตั้ง DATABASE_PATH ให้ชี้ไปที่ไฟล์ใน tmp_path
-    #         และตั้ง BASE_URL เป็นค่าคงที่ BASE_URL ข้างบน
-    # TODO 2: สร้างแอปใหม่ด้วย create_app() แล้วครอบด้วย TestClient(...)
-    #         ใช้ with ... as c: แล้ว yield c เพื่อให้ปิดแอปเรียบร้อยเมื่อจบ test
-    # ระหว่างที่ยังไม่ได้ทำ test ที่ใช้ client จะถูกข้าม (skipped) ลบบรรทัดนี้เมื่อทำเสร็จ
+    monkeypatch.setenv("DATABASE_PATH", str(tmp_path / "api.db"))
+    monkeypatch.setenv("BASE_URL", BASE_URL)
+
+    app = create_app()
+    with TestClient(app) as c:
+        yield c
     pytest.skip("TODO: fixture client ยังไม่เสร็จ")

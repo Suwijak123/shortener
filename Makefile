@@ -17,14 +17,12 @@ install:  ## สร้าง venv และติดตั้ง dependency ข�
 run:  ## รันแอป (log เป็น JSON ออก stdout)
 	@$(VENV)/bin/uvicorn app.main:app --host $(HOST) --port $(PORT) --no-access-log
 
-test:  ## TODO: รัน pytest พร้อมวัด coverage
-	@# TODO: แทนบรรทัด echo ด้านล่างด้วยคำสั่งรัน pytest จาก $(VENV)/bin
-	@echo "TODO: ยังไม่ได้เขียนคำสั่ง make test"
+test:  ## TODO:รัน pytest พร้อมวัด coverage
+	$(VENV)/bin/pytest
 
-lint:  ## TODO: ตรวจโค้ดด้วย ruff โดยไม่แก้ไฟล์ (สองคำสั่ง)
-	@# TODO: คำสั่งที่ 1 ตรวจกฎการเขียน (ruff check)
-	@# TODO: คำสั่งที่ 2 ตรวจรูปแบบการจัดหน้าแบบไม่แก้ไฟล์ (ruff format --check)
-	@echo "TODO: ยังไม่ได้เขียนคำสั่ง make lint"
+lint:  ## ตรวจโค้ดด้วย ruff: กฎการเขียน + รูปแบบการจัดหน้า (ไม่แก้ไฟล์)
+	$(VENV)/bin/ruff check .
+	$(VENV)/bin/ruff format --check .
 
 format:  ## ให้ ruff จัดรูปแบบโค้ดและแก้ปัญหาที่แก้อัตโนมัติได้
 	$(VENV)/bin/ruff check --fix .

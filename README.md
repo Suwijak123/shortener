@@ -1,4 +1,4 @@
-# แอปลิงก์สั้น (บทที่ 2)
+# แอปลิงก์สั้น (บทที่ 3)
 
 แอปทำงานเหมือนบทที่ 1 ทุกอย่าง แต่จัดโครงใหม่ให้พร้อมสำหรับการ deploy หลาย environment (dev/staging/prod)
 
@@ -49,4 +49,10 @@ make run BASE_URL=https://sho.rt PORT=8001 LOG_LEVEL=WARNING   # ค่าบน
 curl -s localhost:8000/healthz
 ```
 
-คำสั่งอื่น: `make clean` ลบ .venv, cache และไฟล์ .db · `make test` และ `make lint` ยังเป็นที่ว่างไว้ จะใส่ของจริงในบทที่ 3
+คำสั่งอื่น: `make clean` ลบ .venv, cache และไฟล์ .db
+
+## ทดสอบและตรวจโค้ด
+
+    make lint      # ruff check + ruff format --check (ไม่แก้ไฟล์)
+    make test      # pytest + coverage (ต่ำกว่า 80% ถือว่าล้ม)
+    make format    # ให้ ruff จัดรูปแบบโค้ดให้

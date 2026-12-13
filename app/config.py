@@ -11,9 +11,9 @@ LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR")
 
 @dataclass(frozen=True)
 class Settings:
-    base_url: str       # ส่วนหน้าของลิงก์สั้น เช่น https://sho.rt
+    base_url: str  # ส่วนหน้าของลิงก์สั้น เช่น https://sho.rt
     database_path: str  # ที่อยู่ไฟล์ SQLite
-    log_level: str      # ระดับ log ขั้นต่ำที่จะพิมพ์ออกมา
+    log_level: str  # ระดับ log ขั้นต่ำที่จะพิมพ์ออกมา
 
 
 def load_settings() -> Settings:
