@@ -1,0 +1,20 @@
+# ค่าตั้งค่าของเครื่องมือ: ruff (ตรวจรูปแบบโค้ด) และ pytest (รันการทดสอบ)
+# ทุกคนในทีมและ CI ใช้ค่าชุดเดียวกันจากไฟล์นี้ ไม่ต้องจำ option ยาวๆ เอง
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# TODO: เลือกกลุ่มกฎที่จะตรวจด้วย select = [...]
+#   E/W = รูปแบบตาม PEP 8, F = บั๊กที่เห็นได้จากโค้ด (เช่น import แล้วไม่ใช้), I = ลำดับ import
+#   ถ้าไม่ตั้ง ruff 0.16 จะใช้ชุดกฎเริ่มต้นที่กว้างกว่านี้ รวมถึงกฎที่ขัดกับรูปแบบของ FastAPI
+#   (เช่น B008 ที่เตือนเรื่อง Depends(...) ในพารามิเตอร์) ลองรัน ruff check ดูก่อนแล้วค่อยตั้ง
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# ให้ import app ได้จากโฟลเดอร์โปรเจกต์ (ไม่ต้องติดตั้งแอปเป็นแพ็กเกจ)
+pythonpath = ["."]
+# TODO: เพิ่ม addopts ให้ pytest วัด coverage ของโฟลเดอร์ app ทุกครั้ง
+#   แสดงบรรทัดที่ยังไม่ถูกทดสอบ และให้ "ล้ม" ถ้า coverage ต่ำกว่า 80%
+#   (ดู option --cov, --cov-report และ --cov-fail-under ของ pytest-cov)
