@@ -13,3 +13,6 @@ iniconfig==2.3.0
 packaging==26.3
 pluggy==1.6.0
 Pygments==2.21.0
+# บทที่ 4: fakeredis จำลอง Redis ในหน่วยความจำ ให้ test ไม่ต้องเปิด Redis จริง
+fakeredis==2.38.0
+sortedcontainers==2.4.0
