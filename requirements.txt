@@ -12,3 +12,5 @@ typing_extensions==4.16.0
 typing-inspection==0.4.4
 annotated-types==0.8.0
 annotated-doc==0.0.5
+# บทที่ 4: client ของ Redis (redis-py) ไม่มีแพ็กเกจที่ติดมาด้วยบน Python 3.12
+redis==8.1.0

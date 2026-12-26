@@ -1,6 +1,6 @@
 # แอปลิงก์สั้น (บทที่ 3)
 
-แอปทำงานเหมือนบทที่ 1 ทุกอย่าง แต่จัดโครงใหม่ให้พร้อมสำหรับการ deploy หลาย environment (dev/staging/prod)
+แอปทำงานเหมือนบทที่ 2 ทุกอย่าง สิ่งที่เพิ่มคือชุดทดสอบอัตโนมัติ (pytest) การวัด coverage และการตรวจโค้ดด้วย ruff
 
 ## โครงไฟล์
 
@@ -12,6 +12,13 @@ app/
   api/               ชั้น api: รับ/ตอบ HTTP (links.py = REST API, web.py = หน้าเว็บและ redirect)
   service/           ชั้น service: กฎทางธุรกิจ (ตรวจ URL, สุ่มรหัส, นับคลิก)
   repository/        ชั้น repository: base.py = interface, sqlite.py = เก็บใน SQLite
+tests/
+  conftest.py        fixture ที่ใช้ร่วมกัน: repo (SQLite ชั่วคราว), service, client (TestClient)
+  test_service.py    unit test ของกฎทางธุรกิจ (ตรวจ URL, สร้างรหัส, นับคลิก)
+  test_repository.py integration test ของ repository กับไฟล์ SQLite จริง
+  test_api.py        API test ผ่าน HTTP: 201, 307, 404, 422, /healthz
+pyproject.toml       ค่าตั้งค่าของ ruff และ pytest (รวมเกณฑ์ coverage 80%)
+requirements-dev.txt เครื่องมือทดสอบ/ตรวจโค้ด (ไม่ต้องใช้ตอน deploy)
 ```
 
 แต่ละชั้นคุยกับชั้นที่อยู่ติดกันเท่านั้น: api → service → repository
@@ -33,7 +40,7 @@ app/
 
 ```bash
 cp .env.example .env     # แก้ค่าในไฟล์ .env ได้ตามต้องการ
-make install             # สร้าง .venv และติดตั้ง dependency ที่ pin ไว้
+make install             # สร้าง .venv และติดตั้ง dependency + เครื่องมือทดสอบที่ pin ไว้
 make run                 # รันแอป log เป็น JSON ออกหน้าจอ
 ```
 
@@ -49,10 +56,22 @@ make run BASE_URL=https://sho.rt PORT=8001 LOG_LEVEL=WARNING   # ค่าบน
 curl -s localhost:8000/healthz
 ```
 
-คำสั่งอื่น: `make clean` ลบ .venv, cache และไฟล์ .db
-
 ## ทดสอบและตรวจโค้ด
 
-    make lint      # ruff check + ruff format --check (ไม่แก้ไฟล์)
-    make test      # pytest + coverage (ต่ำกว่า 80% ถือว่าล้ม)
-    make format    # ให้ ruff จัดรูปแบบโค้ดให้
+```bash
+make lint      # ruff check (กฎการเขียน) + ruff format --check (รูปแบบการจัดหน้า) ไม่แก้ไฟล์
+make test      # pytest + รายงาน coverage ถ้าต่ำกว่า 80% จะล้ม
+make format    # ให้ ruff จัดรูปแบบและแก้ส่วนที่แก้อัตโนมัติได้
+```
+
+รันเฉพาะบางไฟล์หรือบาง test ได้ เช่น `.venv/bin/pytest tests/test_api.py -k redirect -v`
+
+คำสั่งอื่น: `make clean` ลบ .venv, cache, ไฟล์ coverage และไฟล์ .db
+
+## รันด้วย Docker Compose (บทที่ 4)
+
+    docker compose up -d --build   # build image แล้วเปิด app + redis (หรือ make up)
+    docker compose ps              # รอให้ทั้งสองตัวขึ้น (healthy)
+    docker compose logs -f app     # ดู log ของแอป (หรือ make logs)
+    docker compose down            # หยุดและลบ container ข้อมูลใน volume ยังอยู่
+    docker compose down -v         # ลบ volume ด้วย (ข้อมูลหายหมด)

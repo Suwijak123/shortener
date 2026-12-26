@@ -1,7 +1,7 @@
 """interface ของ repository
 
 ชั้น service คุยกับ LinkRepository เท่านั้น ไม่รู้ว่าข้างหลังเป็น SQLite หรืออะไร
-บทที่ 4 เราจะเพิ่ม RedisLinkRepository โดยไม่ต้องแก้ service เลย
+บทที่ 4 เพิ่ม RedisLinkRepository (redis_repo.py) โดยไม่ต้องแก้ service เลย
 """
 
 from abc import ABC, abstractmethod

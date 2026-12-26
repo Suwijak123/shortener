@@ -1,0 +1,33 @@
+# รันแอปลิงก์สั้นด้วย docker compose:  docker compose up -d --build
+# ตอนนี้มีแค่แอปที่เก็บข้อมูลใน SQLite ภายใน container (ลบ container เมื่อไร ข้อมูลหายหมด)
+
+services:
+  app:
+    build: .
+    image: ${APP_IMAGE:-shortener:ch04}
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      STORAGE: redis
+      REDIS_URL: redis://redis:6379/0
+      BASE_URL: http://localhost:${APP_PORT:-8000}
+      LOG_LEVEL: INFO
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  redis-data:
