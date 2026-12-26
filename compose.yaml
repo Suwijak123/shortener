@@ -8,16 +8,26 @@ services:
     ports:
       - "${APP_PORT:-8000}:8000"
     environment:
+      STORAGE: redis
+      REDIS_URL: redis://redis:6379/0
       BASE_URL: http://localhost:${APP_PORT:-8000}
       LOG_LEVEL: INFO
-      # TODO 11: ตั้ง STORAGE: redis และ REDIS_URL: redis://redis:6379/0
-      #   (ใน network ของ compose เรียก service อื่นด้วยชื่อ service ได้เลย)
-    # TODO 12: ใส่ depends_on ให้รอ redis พร้อมก่อน (condition: service_healthy)
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
 
-  # TODO 13: เพิ่ม service ชื่อ redis
-  #   - image: redis:8-alpine
-  #   - command: ["redis-server", "--appendonly", "yes"]   (บันทึกข้อมูลลงดิสก์ที่ /data)
-  #   - volumes: named volume ชื่อ redis-data ต่อเข้าที่ /data
-  #   - healthcheck: test: ["CMD", "redis-cli", "ping"] ทุก 5 วินาที
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
 
-# TODO 14: ประกาศ named volume redis-data ที่ระดับบนสุดของไฟล์ (volumes:)
+volumes:
+  redis-data:
